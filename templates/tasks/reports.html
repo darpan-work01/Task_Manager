@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports | TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2>Reports & Analytics</h2>
+        <p class="text-muted">Overview of your task performance.</p>
+    </div>
+
+    <!-- TASK SUMMARY -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4 col-lg">
+            <div class="card shadow-sm p-3">
+                <h6>Total Tasks</h6>
+                <h3>{{ total_tasks }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg">
+            <div class="card shadow-sm p-3">
+                <h6>Completed</h6>
+                <h3>{{ completed_tasks }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg">
+            <div class="card shadow-sm p-3">
+                <h6>Pending</h6>
+                <h3>{{ pending_tasks }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg">
+            <div class="card shadow-sm p-3">
+                <h6>In Progress</h6>
+                <h3>{{ progress_tasks }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg">
+            <div class="card shadow-sm p-3">
+                <h6>Overdue</h6>
+                <h3>{{ overdue_tasks }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- COMPLETION RATE -->
+    <div class="card shadow-sm p-4 mb-4">
+
+        <h5>Task Completion Rate</h5>
+
+        <h3 class="mt-2">{{ completion_percentage }}%</h3>
+
+        <div class="progress mt-3" style="height: 12px;">
+            <div class="progress-bar"
+                 role="progressbar"
+                 style="width: {{ completion_percentage }}%;">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PRIORITY AND CATEGORY -->
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4 h-100">
+
+                <h5 class="mb-3">Priority Breakdown</h5>
+
+                {% for priority, count in priority_summary.items %}
+                <div class="d-flex justify-content-between border-bottom py-3">
+                    <span>{{ priority }}</span>
+                    <strong>{{ count }}</strong>
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4 h-100">
+
+                <h5 class="mb-3">Category Breakdown</h5>
+
+                {% for category in category_summary %}
+                <div class="d-flex justify-content-between border-bottom py-3">
+                    <span>{{ category.name }}</span>
+                    <strong>{{ category.count }}</strong>
+                </div>
+                {% empty %}
+                <p class="text-muted">No categories available.</p>
+                {% endfor %}
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

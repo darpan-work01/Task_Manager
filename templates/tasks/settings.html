@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}Settings | TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">
+            <i class="bi bi-gear-fill text-success"></i>
+            Settings
+        </h2>
+        <p class="text-muted">Manage your account and application preferences.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Account Settings -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-person-circle fs-2 text-success me-3"></i>
+                        <h5 class="fw-bold mb-0">Account Settings</h5>
+                    </div>
+
+                    <p class="text-muted">
+                        Manage your personal account information.
+                    </p>
+
+                    <a href="{% url 'profile' %}" class="btn btn-success">
+                        <i class="bi bi-pencil-square me-2"></i>
+                        Edit Profile
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Security -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-shield-lock-fill fs-2 text-primary me-3"></i>
+                        <h5 class="fw-bold mb-0">Password & Security</h5>
+                    </div>
+
+                    <p class="text-muted">
+                        Keep your account secure by using a strong password.
+                    </p>
+
+                    <a href="{% url 'password_change' %}"
+                       class="btn btn-primary">
+                        <i class="bi bi-key me-2"></i>
+                        Change Password
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Appearance -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-palette-fill fs-2 text-warning me-3"></i>
+                        <h5 class="fw-bold mb-0">Appearance</h5>
+                    </div>
+
+                    <p class="text-muted">
+                        Manage the appearance of your TaskFlow dashboard.
+                    </p>
+
+                    <span class="badge bg-success">
+                        <i class="bi bi-check-circle me-1"></i>
+                        Current Theme
+                    </span>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-grid-1x2-fill fs-2 text-info me-3"></i>
+                        <h5 class="fw-bold mb-0">Dashboard</h5>
+                    </div>
+
+                    <p class="text-muted">
+                        Return to your TaskFlow dashboard.
+                    </p>
+
+                    <a href="{% url 'task_list' %}" class="btn btn-info text-white">
+                        <i class="bi bi-house me-2"></i>
+                        Go to Dashboard
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
