@@ -1,96 +1,167 @@
-# TaskFlow – Django Task Manager
+# 📋 TaskFlow – Django Task Manager
 
-TaskFlow is a web-based task management application built using Django. It helps users organize tasks, manage categories, track progress and view reports.
+🚀 **TaskFlow** is a web-based task management application built using Django. It helps users organize daily tasks, manage categories, track progress, and monitor productivity through an interactive dashboard and reports.
 
-## Features
+## ✨ Features
 
-- User registration, login and logout
-- Dashboard with task statistics
-- Create, view, update and delete tasks
-- Category management
-- Task priorities: Low, Medium and High
-- Task statuses: Pending, In Progress and Completed
-- Task search and filters
-- Calendar view
-- Reports and progress statistics
-- User profile management
-- Password change
-- Responsive interface
-- User-specific task and category access
+- 🔐 User registration, login and logout
+- 📊 Dashboard with task statistics
+- ➕ Create, view, update and delete tasks
+- 📁 Category management
+- 🎯 Task priorities: Low, Medium and High
+- 🔄 Task statuses: Pending, In Progress and Completed
+- 🔍 Task search and filters
+- 📅 Calendar view
+- 📈 Reports and progress statistics
+- 👤 User profile management
+- 🔑 Password change functionality
+- 📱 Responsive user interface
+- 🔒 User-specific task and category access
 
-## Technology Stack
+## 🛠️ Technology Stack
 
-- Python
-- Django
-- HTML, CSS and JavaScript
-- Bootstrap 5
-- SQLite
-- Bootstrap Icons
-- python-dotenv
+| Technology | Purpose |
+|---|---|
+| 🐍 Python | Programming Language |
+| 🎯 Django | Backend Framework |
+| 🌐 HTML | Page Structure |
+| 🎨 CSS | Styling |
+| ⚡ JavaScript | Interactive Features |
+| 🅱️ Bootstrap 5 | Responsive UI Framework |
+| 🗄️ SQLite | Database |
+| 🎨 Bootstrap Icons | Interface Icons |
+| 🔐 python-dotenv | Environment Variables |
 
-## Requirements
+## 📌 Requirements
 
 - Python 3.14.5
 - Django 6.1.4
 - pip
 
-## Installation
+## ⚙️ Installation & Setup
 
-1. Clone the repository.
-2. Open the project folder.
-3. Create a virtual environment:
+Follow these steps to run TaskFlow locally.
 
-   py -m venv venv
+**1. Clone the repository**
 
-4. Activate it:
+```bash
+git clone https://github.com/darpan-work01/Task_Manager.git
+```
 
-   .\venv\Scripts\Activate.ps1
+**2. Open the project folder**
 
-5. Install dependencies:
+```bash
+cd Task_Manager
+```
 
-   pip install -r requirements.txt
+**3. Create a virtual environment**
 
-6. Create your environment file:
+```bash
+py -m venv venv
+```
 
-   Copy-Item .env.example .env
+**4. Activate the virtual environment**
 
-7. Generate a new Django secret key:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
 
-   python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+**5. Install dependencies**
 
-8. Add the generated key to your local .env file.
+```bash
+pip install -r requirements.txt
+```
 
-9. Apply migrations:
+**6. Create your environment file**
 
-   python manage.py migrate
+```powershell
+Copy-Item .env.example .env
+```
 
-10. Create an administrator account (optional):
+**7. Generate a new Django secret key**
 
-    python manage.py createsuperuser
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
 
-11. Start the development server:
+Add the generated key to your local `.env` file.
 
-    python manage.py runserver
+**8. Apply database migrations**
 
-12. Open http://127.0.0.1:8000/ in your browser.
+```bash
+python manage.py migrate
+```
 
-## Running Tests
+**9. Create an administrator account (Optional)**
 
-Run the automated tests:
+```bash
+python manage.py createsuperuser
+```
 
-    python manage.py test
+**10. Start the development server**
 
-## Security
+```bash
+python manage.py runserver
+```
+
+**11. Open the application**
+
+Visit the following address in your browser:
+
+http://127.0.0.1:8000/
+
+## 🧪 Running Tests
+
+Run automated tests using:
+
+```bash
+python manage.py test
+```
+
+## 🔒 Security
 
 - Secret keys are stored in environment variables.
-- The .env file is excluded from Git.
+- The `.env` file is excluded from Git.
 - Users can access only their own tasks and categories.
 - Authentication is required for protected pages.
 
-## Database
+## 🗄️ Database
 
-TaskFlow uses SQLite as its default database.
+TaskFlow uses **SQLite** as its default database.
 
-## Project Status
+## 📂 Project Structure
 
-This project demonstrates Django authentication, database models, CRUD operations, task management and automated testing.
+```text
+Task_Manager/
+│
+├── core/
+├── tasks/
+├── static/
+│   ├── css/
+│   └── js/
+├── templates/
+│   ├── registration/
+│   └── tasks/
+│
+├── .env.example
+├── .gitignore
+├── manage.py
+├── requirements.txt
+└── README.md
+```
+
+## 📌 Project Status
+
+✅ TaskFlow is a Django-based task management project demonstrating:
+
+- Django authentication
+- Database models and relationships
+- CRUD operations
+- Task and category management
+- Search and filtering
+- Dashboard and reporting
+- Automated testing
+
+---
+
+⭐ **TaskFlow – Organize Your Work, Track Your Progress, and Stay Productive!**
